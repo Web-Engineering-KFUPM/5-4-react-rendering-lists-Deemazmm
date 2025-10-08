@@ -25,7 +25,16 @@ export default function CourseCard({ course, index, onMutateCourse }) {
  
       </header>
 
-    
+      <ul className="tasks">
+      {course.tasks.map(task => (
+    <TaskItem
+      key={task.id}
+      task={task}
+      onToggle={toggleTask}
+      onDelete={deleteTask}
+    />
+  ))}
+</ul>
       <form onSubmit={addTask} className="newTask">
         <input
           className="titleField"
