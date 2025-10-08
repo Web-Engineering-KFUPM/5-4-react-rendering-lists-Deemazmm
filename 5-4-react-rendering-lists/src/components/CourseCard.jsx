@@ -22,9 +22,13 @@ export default function CourseCard({ course, index, onMutateCourse }) {
     <article className="course card">
       <header className="cardHeader">
         <h2>{course.title}</h2>
- 
+        {course.tasks.every(t => t.isDone) && (
+    <span className="badge">All caught up!</span>
+  )}
       </header>
-
+      {course.tasks.length === 0 ? (
+        <p className="empty">No tasks yet</p>
+        ) : (
       <ul className="tasks">
       {course.tasks.map(task => (
     <TaskItem
@@ -34,7 +38,9 @@ export default function CourseCard({ course, index, onMutateCourse }) {
       onDelete={deleteTask}
     />
   ))}
+      
 </ul>
+      )}
       <form onSubmit={addTask} className="newTask">
         <input
           className="titleField"
