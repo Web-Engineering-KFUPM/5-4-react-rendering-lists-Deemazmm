@@ -5,9 +5,7 @@ export default function TaskItem({ task, onToggle, onDelete }) {
     <li className="task" key={task.id}>
       <label className="taskMain">
       {!task.isDone && <DueBadge dueDate={task.dueDate} />}
-      
- 
-      
+
             </label>
 
      
